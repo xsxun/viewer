@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>MedView-RS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1a1a1a;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <link rel="rust" href="Cargo.toml" bin="medview" />
+<link rel="modulepreload" href="/viewer/medview-4ca5db58f30e6efb.js" crossorigin="anonymous" integrity="sha384-avsaLjuM3KQM4dojBs27xQVw9idH4788bi8rqFB6k/TrCgv3+4KWaZpKoQAccb5K"><link rel="preload" href="/viewer/medview-4ca5db58f30e6efb_bg.wasm" crossorigin="anonymous" integrity="sha384-0iB/yFHpctHoaA9Ahuq/AuzcBtgyTu4OrC1TIXyhqdI+G2aNJX4fFLP4aXSuCn8T" as="fetch" type="application/wasm"></head>
+
+<body>
+    <canvas id="main_canvas"></canvas>
+
+<script type="module">
+import init, * as bindings from '/viewer/medview-4ca5db58f30e6efb.js';
+const wasm = await init({ module_or_path: '/viewer/medview-4ca5db58f30e6efb_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+
+</html>
